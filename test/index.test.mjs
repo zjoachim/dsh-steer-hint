@@ -31,7 +31,7 @@ test('step 1 (new turn / queued follow-up) is untouched', () => {
 })
 
 test('mid-turn official steer gets one hidden reminder before the original message', () => {
-  const original = user('把动画改慢一点，别动其它部分')
+  const original = user('Slow the animation down a little and do not touch anything else')
   const decision = enter([original])
   const payload = { turn: 3, step: 2, messages: [original] }
   const out = decorateDecision(decision, payload)
@@ -45,19 +45,19 @@ test('mid-turn official steer gets one hidden reminder before the original messa
   assert.notEqual(hint.source.kind, 'user')
   assert.notEqual(hint.id, original.id)
   assert.equal(hint.content[0].text, DEFAULT_STEER_HINT)
-  assert.match(hint.content[0].text, /官方插话 Steer/)
-  assert.match(hint.content[0].text, /不是新的独立任务/)
-  assert.match(hint.content[0].text, /保留已完成并已验收的成果/)
-  assert.match(hint.content[0].text, /催问或提问/)
+  assert.match(hint.content[0].text, /Official Steer interjection/)
+  assert.match(hint.content[0].text, /not a new standalone task/)
+  assert.match(hint.content[0].text, /preserve work that is already completed and accepted/)
+  assert.match(hint.content[0].text, /status nudge/)
   assert.equal(steer, original)
-  assert.equal(original.content[0].text, '把动画改慢一点，别动其它部分')
+  assert.equal(original.content[0].text, 'Slow the animation down a little and do not touch anything else')
   assert.equal(original.content.length, 1)
   assert.ok(Object.isFrozen(hint))
 })
 
 test('claimed non-user context is never decorated', () => {
   const goal = context('goal', 'c-goal')
-  const steer = user('只修滚动反馈', 'u-steer')
+  const steer = user('Only fix the scroll feedback', 'u-steer')
   const decision = enter([goal, steer])
   const payload = { turn: 4, step: 5, messages: [goal, steer] }
   const out = decorateDecision(decision, payload)
@@ -69,8 +69,8 @@ test('claimed non-user context is never decorated', () => {
 })
 
 test('every pending official steer in the same step gets its own reminder', () => {
-  const a = user('第一条插话', 'u-a')
-  const b = user('第二条插话', 'u-b')
+  const a = user('First interjection', 'u-a')
+  const b = user('Second interjection', 'u-b')
   const decision = enter([a, b])
   const out = decorateDecision(decision, { step: 2, messages: [a, b] })
 
@@ -81,7 +81,7 @@ test('every pending official steer in the same step gets its own reminder', () =
 })
 
 test('cloned claimed message with the same id is still recognized', () => {
-  const claimed = user('保留输入法改动', 'u-clone')
+  const claimed = user('Keep the IME changes', 'u-clone')
   const clone = { ...claimed, content: [...claimed.content] }
   const decision = enter([clone])
   const out = decorateDecision(decision, { step: 3, messages: [claimed] })
@@ -114,7 +114,7 @@ test('non-enter decisions, missing payloads and missing claims pass through', ()
 })
 
 test('custom hint text is used and createSteerHintMessage only exposes text + hidden source', () => {
-  const u = user('继续')
+  const u = user('continue')
   const out = decorateDecision(enter([u]), { step: 2, messages: [u] }, 'CUSTOM GUIDE')
   assert.equal(out.messages[0].content[0].text, 'CUSTOM GUIDE')
   const m = createSteerHintMessage('X')
@@ -139,7 +139,7 @@ test('apply registers a prepended agent/pre-step waterfall and decorates only mi
   assert.equal(calls[0].type, 'agent/pre-step')
   assert.deepEqual(calls[0].options, { prepend: true })
 
-  const u = user('继续做，但别重做前面的')
+  const u = user('Continue, but do not redo the earlier work')
   const handler = calls[0].handler
   const step1 = await handler({ step: 1, messages: [u] }, async () => enter([u]))
   assert.equal(step1.messages.length, 1)

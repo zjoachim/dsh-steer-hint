@@ -19,13 +19,13 @@ Host-only Cordis 插件，监听 `agent/pre-step` waterfall：
 
 隐藏消息在 Chat 中被归为 context，不显示成用户气泡（与 `dsh-prompt-spice` 等插件同一机制）；请求派生只按 role 组装，模型会收到它。隐藏消息会留在会话日志中，每次 Steer 增加约 300 token 的固定上下文。
 
-默认提示正文：
+默认提示正文（English only，不随界面语言变化）：
 
 ```text
 <system-reminder>
-[DSH·官方插话 Steer] 紧随本提示的下一条用户消息，是用户通过「插话发送」在当前轮次中途追加的补充或纠偏；它不是新的独立任务，也不是排队后的下一回合。
-请把它并入当前任务：保留已完成并已验收的成果，先收尾当前手头步骤，再按插话做最小增量调整或纠偏；不要重新规划整轮、不要重做已完成部分、不要清空原目标，也不要停下来做长篇汇报。
-若插话与旧要求冲突，以插话为准且只改相关范围；若它只是催问或提问，先用一两句话简短回答或确认，再继续原任务。只有插话明确要求停止、取消或替换任务时，才按它的指示停止或替换。
+[DSH | Official Steer interjection] The next user message is an official mid-turn Steer interjection sent while you are already working. It is not a new standalone task and not a queued next-turn message.
+Treat it as an addition or course correction to the current task: preserve work that is already completed and accepted, finish the current atomic step first, then apply the interjection with the smallest relevant change. Do not restart the task, replan the whole turn, redo completed work, clear the original goal, or stop to write a long progress report.
+If it conflicts with earlier instructions, the interjection takes precedence within its stated scope only. If it is only a question or a status nudge, answer or acknowledge it briefly in one or two sentences, then continue the original task. Stop, cancel, or replace the task only when the interjection explicitly asks you to.
 </system-reminder>
 ```
 
