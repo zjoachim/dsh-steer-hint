@@ -1,0 +1,4 @@
+# dsh-steer-hint: host-only bundle row. No client half, no DSH core edits.
+- insert:
+    - id: dsh-steer-hint
+      name: dsh-steer-hint

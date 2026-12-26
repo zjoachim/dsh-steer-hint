@@ -1,0 +1,46 @@
+{
+  "name": "dsh-steer-hint",
+  "version": "0.1.0",
+  "description": "Prompt guidance for official mid-turn steering (Steer) messages in DeepSeek Harness; keeps the native UI and message content intact.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "steer",
+    "steering",
+    "prompt",
+    "cordis-plugin"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zjoachim/dsh-steer-hint.git"
+  },
+  "homepage": "https://github.com/zjoachim/dsh-steer-hint#readme",
+  "bugs": {
+    "url": "https://github.com/zjoachim/dsh-steer-hint/issues"
+  }
+}
