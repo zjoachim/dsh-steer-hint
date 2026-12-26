@@ -29,7 +29,7 @@ Host-only Cordis 插件，监听 `agent/pre-step` waterfall：
 </system-reminder>
 ```
 
-## 安装（本机开发版）
+## 安装
 
 公开仓库：<https://github.com/zjoachim/dsh-steer-hint>。
 
@@ -39,10 +39,10 @@ Host-only Cordis 插件，监听 `agent/pre-step` waterfall：
 dsh plugin --profile web add github:zjoachim/dsh-steer-hint
 ```
 
-本机源码目录 `D:/DSH-plunge/dsh-steer-hint` 用于开发；从本地源码安装：
+本地开发时，把下面占位路径换成你克隆的 `dsh-steer-hint` 目录绝对路径：
 
 ```sh
-dsh plugin --profile web add link:D:/DSH-plunge/dsh-steer-hint
+dsh plugin --profile web add link:/absolute/path/to/dsh-steer-hint
 ```
 
 然后重启 DSH。卸载：
